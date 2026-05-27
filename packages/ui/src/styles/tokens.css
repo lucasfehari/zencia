@@ -1,0 +1,127 @@
+/* ══════════════════════════════════════════════════════════════
+   ZENCIA DESIGN SYSTEM — CSS TOKENS
+   Estética: High-End & Brutal | Dark Mode
+══════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* ── Cores de Fundo ─────────────────────────────────────────── */
+  --z-bg-root:      #070709;
+  --z-bg-primary:   #0A0A0D;
+  --z-bg-secondary: #111116;
+  --z-bg-surface:   #18181F;
+  --z-bg-elevated:  #1E1E27;
+  --z-bg-overlay:   rgba(7, 7, 9, 0.85);
+
+  /* ── Accent — Violet Elétrico ───────────────────────────────── */
+  --z-accent:          #7C3AED;
+  --z-accent-hover:    #6D28D9;
+  --z-accent-light:    #8B5CF6;
+  --z-accent-muted:    rgba(124, 58, 237, 0.15);
+  --z-accent-glow:     rgba(124, 58, 237, 0.35);
+  --z-accent-border:   rgba(124, 58, 237, 0.4);
+
+  /* ── Texto ─────────────────────────────────────────────────── */
+  --z-text-primary:   #F4F4F6;
+  --z-text-secondary: #A0A0B0;
+  --z-text-muted:     #54546A;
+  --z-text-disabled:  #3A3A4E;
+  --z-text-inverse:   #0A0A0D;
+
+  /* ── Bordas ────────────────────────────────────────────────── */
+  --z-border:         #2A2A38;
+  --z-border-hover:   #3C3C52;
+  --z-border-active:  #5A5A7A;
+  --z-border-accent:  var(--z-accent-border);
+
+  /* ── Status ────────────────────────────────────────────────── */
+  --z-success:        #10B981;
+  --z-success-muted:  rgba(16, 185, 129, 0.12);
+  --z-warning:        #F59E0B;
+  --z-warning-muted:  rgba(245, 158, 11, 0.12);
+  --z-danger:         #EF4444;
+  --z-danger-muted:   rgba(239, 68, 68, 0.12);
+  --z-info:           #3B82F6;
+  --z-info-muted:     rgba(59, 130, 246, 0.12);
+
+  /* ── Tipografia ────────────────────────────────────────────── */
+  --z-font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --z-font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  --z-text-2xs:  0.625rem;   /* 10px */
+  --z-text-xs:   0.75rem;    /* 12px */
+  --z-text-sm:   0.875rem;   /* 14px */
+  --z-text-base: 1rem;       /* 16px */
+  --z-text-lg:   1.125rem;   /* 18px */
+  --z-text-xl:   1.25rem;    /* 20px */
+  --z-text-2xl:  1.5rem;     /* 24px */
+  --z-text-3xl:  1.875rem;   /* 30px */
+  --z-text-4xl:  2.25rem;    /* 36px */
+  --z-text-5xl:  3rem;       /* 48px */
+
+  --z-font-light:     300;
+  --z-font-normal:    400;
+  --z-font-medium:    500;
+  --z-font-semibold:  600;
+  --z-font-bold:      700;
+  --z-font-extrabold: 800;
+
+  --z-leading-tight:   1.25;
+  --z-leading-normal:  1.5;
+  --z-leading-relaxed: 1.625;
+
+  /* ── Espaçamento ───────────────────────────────────────────── */
+  --z-space-px: 1px;
+  --z-space-0:  0;
+  --z-space-1:  0.25rem;    /* 4px */
+  --z-space-2:  0.5rem;     /* 8px */
+  --z-space-3:  0.75rem;    /* 12px */
+  --z-space-4:  1rem;       /* 16px */
+  --z-space-5:  1.25rem;    /* 20px */
+  --z-space-6:  1.5rem;     /* 24px */
+  --z-space-8:  2rem;       /* 32px */
+  --z-space-10: 2.5rem;     /* 40px */
+  --z-space-12: 3rem;       /* 48px */
+  --z-space-16: 4rem;       /* 64px */
+  --z-space-20: 5rem;       /* 80px */
+  --z-space-24: 6rem;       /* 96px */
+
+  /* ── Bordas Arredondadas ────────────────────────────────────── */
+  --z-radius-none: 0;
+  --z-radius-sm:   4px;
+  --z-radius-md:   8px;
+  --z-radius-lg:   12px;
+  --z-radius-xl:   16px;
+  --z-radius-2xl:  20px;
+  --z-radius-full: 9999px;
+
+  /* ── Sombras ───────────────────────────────────────────────── */
+  --z-shadow-xs:    0 1px 2px rgba(0,0,0,0.6);
+  --z-shadow-sm:    0 2px 4px rgba(0,0,0,0.5);
+  --z-shadow-md:    0 4px 16px rgba(0,0,0,0.5);
+  --z-shadow-lg:    0 8px 32px rgba(0,0,0,0.6);
+  --z-shadow-xl:    0 16px 48px rgba(0,0,0,0.7);
+  --z-shadow-glow:  0 0 24px var(--z-accent-glow);
+  --z-shadow-inner: inset 0 1px 4px rgba(0,0,0,0.4);
+
+  /* ── Transições ─────────────────────────────────────────────── */
+  --z-ease-out:   cubic-bezier(0.16, 1, 0.3, 1);
+  --z-ease-in:    cubic-bezier(0.7, 0, 0.84, 0);
+  --z-ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --z-duration-fast:   100ms;
+  --z-duration-base:   200ms;
+  --z-duration-slow:   350ms;
+  --z-duration-slower: 500ms;
+
+  --z-transition-fast: all var(--z-duration-fast) var(--z-ease-out);
+  --z-transition-base: all var(--z-duration-base) var(--z-ease-out);
+  --z-transition-slow: all var(--z-duration-slow) var(--z-ease-out);
+
+  /* ── Layout ─────────────────────────────────────────────────── */
+  --z-sidebar-width:     240px;
+  --z-sidebar-collapsed: 64px;
+  --z-topbar-height:     60px;
+  --z-content-max:       1400px;
+}

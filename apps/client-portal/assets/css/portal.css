@@ -1,0 +1,525 @@
+/* ══════════════════════════════════════════════════════════════
+   ZENCIA CLIENT PORTAL — Portal Styles
+   Estética: Clean, Confiável, Focado no Cliente
+══════════════════════════════════════════════════════════════ */
+
+/* ── Portal Layout ─────────────────────────────────────────── */
+.portal-layout {
+  min-height: 100dvh;
+  background: var(--z-bg-root);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--z-font-sans);
+  color: var(--z-text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Portal Header ─────────────────────────────────────────── */
+.portal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--z-space-8);
+  height: 60px;
+  border-bottom: 1px solid var(--z-border);
+  background: var(--z-bg-secondary);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+.portal-logo {
+  font-size: var(--z-text-xl);
+  font-weight: 800;
+  color: var(--z-text-primary);
+  letter-spacing: -0.04em;
+  display: flex;
+  align-items: center;
+  gap: var(--z-space-2);
+  text-decoration: none;
+}
+
+.portal-logo-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--z-accent);
+  box-shadow: 0 0 10px var(--z-accent-glow);
+}
+
+.portal-header-right {
+  display: flex;
+  align-items: center;
+  gap: var(--z-space-4);
+  font-size: var(--z-text-sm);
+  color: var(--z-text-muted);
+}
+
+/* ── Portal Content ────────────────────────────────────────── */
+.portal-content {
+  flex: 1;
+  padding: var(--z-space-8);
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ── Portal Nav ────────────────────────────────────────────── */
+.portal-nav {
+  display: flex;
+  gap: var(--z-space-2);
+  border-bottom: 1px solid var(--z-border);
+  margin-bottom: var(--z-space-8);
+  overflow-x: auto;
+}
+
+.portal-nav-link {
+  padding: var(--z-space-3) var(--z-space-4);
+  font-size: var(--z-text-sm);
+  font-weight: 500;
+  color: var(--z-text-muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: all 120ms ease;
+  white-space: nowrap;
+}
+
+.portal-nav-link:hover {
+  color: var(--z-text-secondary);
+}
+
+.portal-nav-link.router-link-active {
+  color: var(--z-accent-light);
+  border-bottom-color: var(--z-accent);
+}
+
+/* ── Portal Auth ────────────────────────────────────────────── */
+.portal-auth {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--z-bg-root);
+  position: relative;
+  overflow: hidden;
+}
+
+.portal-auth::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 50% 40% at 30% 30%, rgba(124, 58, 237, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 70% 70%, rgba(124, 58, 237, 0.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.portal-auth-card {
+  width: 100%;
+  max-width: 400px;
+  padding: var(--z-space-8);
+  background: var(--z-bg-surface);
+  border: 1px solid var(--z-border);
+  border-radius: 16px;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.7);
+  position: relative;
+  z-index: 1;
+  animation: portal-scale-in 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes portal-scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.portal-auth-logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--z-text-primary);
+  letter-spacing: -0.04em;
+  display: flex;
+  align-items: center;
+  gap: var(--z-space-2);
+  margin-bottom: var(--z-space-2);
+}
+
+.portal-auth-subtitle {
+  font-size: var(--z-text-sm);
+  color: var(--z-text-muted);
+  margin-bottom: var(--z-space-8);
+  line-height: 1.5;
+}
+
+.portal-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--z-space-4);
+}
+
+/* ── Portal Field (standalone, sem dependência do pacote UI) ── */
+.p-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--z-space-2);
+}
+
+.p-field-label {
+  font-size: var(--z-text-sm);
+  font-weight: 500;
+  color: var(--z-text-secondary);
+}
+
+.p-field-input {
+  height: 40px;
+  padding: 0 var(--z-space-4);
+  background: var(--z-bg-elevated);
+  border: 1px solid var(--z-border);
+  border-radius: 8px;
+  color: var(--z-text-primary);
+  font-family: var(--z-font-sans);
+  font-size: var(--z-text-sm);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.p-field-input::placeholder { color: var(--z-text-muted); }
+
+.p-field-input:focus {
+  outline: none;
+  border-color: var(--z-accent);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+}
+
+.p-field-textarea {
+  padding: var(--z-space-3) var(--z-space-4);
+  min-height: 100px;
+  resize: vertical;
+  height: auto;
+}
+
+/* ── Botões do Portal ──────────────────────────────────────── */
+.p-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--z-space-2);
+  height: 40px;
+  padding: 0 var(--z-space-5);
+  font-family: var(--z-font-sans);
+  font-size: var(--z-text-sm);
+  font-weight: 500;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 120ms ease;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.p-btn--primary {
+  background: var(--z-accent);
+  color: #fff;
+  border-color: var(--z-accent);
+}
+.p-btn--primary:hover:not(:disabled) {
+  background: var(--z-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 0 24px var(--z-accent-glow);
+}
+
+.p-btn--secondary {
+  background: var(--z-bg-elevated);
+  color: var(--z-text-primary);
+  border-color: var(--z-border);
+}
+.p-btn--secondary:hover:not(:disabled) {
+  border-color: var(--z-border-hover);
+  transform: translateY(-1px);
+}
+
+.p-btn--success {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--z-success);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+.p-btn--success:hover:not(:disabled) {
+  background: var(--z-success);
+  color: #fff;
+}
+
+.p-btn--danger {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--z-danger);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+.p-btn--danger:hover:not(:disabled) {
+  background: var(--z-danger);
+  color: #fff;
+}
+
+.p-btn--full { width: 100%; }
+.p-btn--lg { height: 48px; font-size: var(--z-text-base); padding: 0 var(--z-space-6); }
+
+.p-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none !important; }
+
+.p-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: p-spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes p-spin { to { transform: rotate(360deg); } }
+
+/* ── Approval Card ─────────────────────────────────────────── */
+.approval-card {
+  background: var(--z-bg-surface);
+  border: 1px solid var(--z-border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: var(--z-space-6);
+  transition: border-color 200ms ease;
+}
+
+.approval-card:hover {
+  border-color: var(--z-border-hover);
+}
+
+.approval-card--pending {
+  border-left: 3px solid var(--z-warning);
+}
+
+.approval-card--approved {
+  border-left: 3px solid var(--z-success);
+}
+
+.approval-card--rejected {
+  border-left: 3px solid var(--z-danger);
+}
+
+.approval-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--z-space-4);
+  padding: var(--z-space-5) var(--z-space-6);
+  border-bottom: 1px solid var(--z-border);
+}
+
+.approval-title {
+  font-size: var(--z-text-base);
+  font-weight: 600;
+  color: var(--z-text-primary);
+  margin-bottom: var(--z-space-1);
+}
+
+.approval-meta {
+  font-size: var(--z-text-xs);
+  color: var(--z-text-muted);
+}
+
+.approval-body {
+  padding: var(--z-space-6);
+}
+
+.approval-assets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--z-space-3);
+  margin-bottom: var(--z-space-6);
+}
+
+.approval-asset {
+  aspect-ratio: 4/3;
+  background: var(--z-bg-elevated);
+  border: 1px solid var(--z-border);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  transition: all 120ms ease;
+}
+
+.approval-asset:hover {
+  border-color: var(--z-accent-border);
+  transform: scale(1.02);
+}
+
+.approval-actions {
+  display: flex;
+  gap: var(--z-space-4);
+  align-items: flex-end;
+}
+
+.approval-comment-field {
+  flex: 1;
+}
+
+.approval-buttons {
+  display: flex;
+  gap: var(--z-space-3);
+  flex-shrink: 0;
+}
+
+/* ── Invoice Item ──────────────────────────────────────────── */
+.invoice-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--z-space-4);
+  padding: var(--z-space-4) var(--z-space-6);
+  border-bottom: 1px solid var(--z-border);
+  transition: background 120ms ease;
+}
+
+.invoice-item:last-child { border-bottom: none; }
+.invoice-item:hover { background: var(--z-bg-elevated); }
+
+.invoice-item-info { flex: 1; min-width: 0; }
+
+.invoice-item-title {
+  font-size: var(--z-text-sm);
+  font-weight: 500;
+  color: var(--z-text-primary);
+}
+
+.invoice-item-date {
+  font-size: var(--z-text-xs);
+  color: var(--z-text-muted);
+  margin-top: 2px;
+}
+
+.invoice-item-amount {
+  font-size: var(--z-text-base);
+  font-weight: 600;
+  color: var(--z-text-primary);
+  white-space: nowrap;
+}
+
+/* ── Status Badge ──────────────────────────────────────────── */
+.p-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.p-badge--pending  { background: rgba(245, 158, 11, 0.12); color: var(--z-warning); border: 1px solid rgba(245, 158, 11, 0.3); }
+.p-badge--approved { background: rgba(16, 185, 129, 0.12); color: var(--z-success); border: 1px solid rgba(16, 185, 129, 0.3); }
+.p-badge--rejected { background: rgba(239, 68, 68, 0.12);  color: var(--z-danger);  border: 1px solid rgba(239, 68, 68, 0.3); }
+.p-badge--paid     { background: rgba(16, 185, 129, 0.12); color: var(--z-success); border: 1px solid rgba(16, 185, 129, 0.3); }
+.p-badge--overdue  { background: rgba(239, 68, 68, 0.12);  color: var(--z-danger);  border: 1px solid rgba(239, 68, 68, 0.3); }
+
+.p-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* ── Section ────────────────────────────────────────────────── */
+.portal-section {
+  background: var(--z-bg-surface);
+  border: 1px solid var(--z-border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: var(--z-space-6);
+}
+
+.portal-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--z-space-5) var(--z-space-6);
+  border-bottom: 1px solid var(--z-border);
+}
+
+.portal-section-title {
+  font-size: var(--z-text-base);
+  font-weight: 600;
+  color: var(--z-text-primary);
+}
+
+/* ── Success State ──────────────────────────────────────────── */
+.portal-success {
+  text-align: center;
+  padding: var(--z-space-12) var(--z-space-8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--z-space-4);
+}
+
+.portal-success-icon {
+  font-size: 56px;
+  margin-bottom: var(--z-space-2);
+}
+
+.portal-success-title {
+  font-size: var(--z-text-2xl);
+  font-weight: 700;
+  color: var(--z-text-primary);
+  letter-spacing: -0.02em;
+}
+
+.portal-success-desc {
+  font-size: var(--z-text-sm);
+  color: var(--z-text-muted);
+  max-width: 360px;
+  line-height: 1.6;
+}
+
+/* ── Error/Alert ────────────────────────────────────────────── */
+.portal-alert {
+  padding: var(--z-space-3) var(--z-space-4);
+  border-radius: 8px;
+  font-size: var(--z-text-sm);
+}
+
+.portal-alert--error {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: var(--z-danger);
+}
+
+.portal-alert--success {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: var(--z-success);
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .portal-content {
+    padding: var(--z-space-4);
+  }
+
+  .portal-header {
+    padding: 0 var(--z-space-4);
+  }
+
+  .approval-actions {
+    flex-direction: column;
+  }
+
+  .approval-buttons {
+    width: 100%;
+  }
+
+  .approval-buttons .p-btn {
+    flex: 1;
+  }
+}

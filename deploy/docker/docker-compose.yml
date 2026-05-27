@@ -1,0 +1,113 @@
+version: '3.9'
+
+services:
+  # ─── Banco de Dados ────────────────────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: zencia_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: zencia_db
+      POSTGRES_USER: zencia
+      POSTGRES_PASSWORD: zencia
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zencia -d zencia_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ─── Cache & Filas ─────────────────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: zencia_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ─── Backend FastAPI ───────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ../../backend
+      dockerfile: ../deploy/docker/Dockerfile.backend
+    container_name: zencia_backend
+    restart: unless-stopped
+    env_file:
+      - ../../.env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://zencia:zencia@postgres:5432/zencia_db
+      DATABASE_URL_SYNC: postgresql://zencia:zencia@postgres:5432/zencia_db
+      REDIS_URL: redis://redis:6379/0
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../../backend:/app
+      - backend_storage:/app/storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  # ─── Frontend Web (Agência) ────────────────────────────────────────────────
+  web:
+    build:
+      context: ../../apps/web
+      dockerfile: ../../deploy/docker/Dockerfile.frontend
+    container_name: zencia_web
+    restart: unless-stopped
+    environment:
+      NUXT_PUBLIC_API_BASE: http://backend:8000/api/v1
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+  # ─── Portal do Cliente ─────────────────────────────────────────────────────
+  client-portal:
+    build:
+      context: ../../apps/client-portal
+      dockerfile: ../../deploy/docker/Dockerfile.frontend
+    container_name: zencia_client_portal
+    restart: unless-stopped
+    environment:
+      NUXT_PUBLIC_API_BASE: http://backend:8000/api/v1
+    ports:
+      - "3001:3000"
+    depends_on:
+      - backend
+
+  # ─── Nginx Reverse Proxy ───────────────────────────────────────────────────
+  nginx:
+    image: nginx:alpine
+    container_name: zencia_nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ../nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - backend
+      - web
+      - client-portal
+
+volumes:
+  postgres_data:
+  redis_data:
+  backend_storage:

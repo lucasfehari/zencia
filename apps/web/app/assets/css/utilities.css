@@ -1,0 +1,176 @@
+/* ══════════════════════════════════════════════════════════════
+   ZENCIA UTILITIES — Classes utilitárias comuns
+══════════════════════════════════════════════════════════════ */
+
+/* ── Flexbox ────────────────────────────────────────────────── */
+.z-flex         { display: flex; }
+.z-flex-col     { display: flex; flex-direction: column; }
+.z-items-center { align-items: center; }
+.z-items-start  { align-items: flex-start; }
+.z-items-end    { align-items: flex-end; }
+.z-justify-center  { justify-content: center; }
+.z-justify-between { justify-content: space-between; }
+.z-justify-end     { justify-content: flex-end; }
+.z-gap-1  { gap: var(--z-space-1); }
+.z-gap-2  { gap: var(--z-space-2); }
+.z-gap-3  { gap: var(--z-space-3); }
+.z-gap-4  { gap: var(--z-space-4); }
+.z-gap-6  { gap: var(--z-space-6); }
+.z-gap-8  { gap: var(--z-space-8); }
+.z-flex-1        { flex: 1; }
+.z-flex-shrink-0 { flex-shrink: 0; }
+.z-flex-wrap     { flex-wrap: wrap; }
+
+/* ── Grid ───────────────────────────────────────────────────── */
+.z-grid { display: grid; }
+
+/* ── Overflow ───────────────────────────────────────────────── */
+.z-overflow-hidden { overflow: hidden; }
+.z-overflow-auto   { overflow: auto; }
+.z-overflow-x-auto { overflow-x: auto; }
+.z-overflow-y-auto { overflow-y: auto; }
+
+/* ── Posicionamento ─────────────────────────────────────────── */
+.z-relative { position: relative; }
+.z-absolute { position: absolute; }
+.z-fixed    { position: fixed; }
+.z-sticky   { position: sticky; }
+.z-inset-0  { inset: 0; }
+.z-z-10     { z-index: 10; }
+.z-z-20     { z-index: 20; }
+.z-z-50     { z-index: 50; }
+.z-z-100    { z-index: 100; }
+
+/* ── Dimensões ─────────────────────────────────────────────── */
+.z-w-full  { width: 100%; }
+.z-h-full  { height: 100%; }
+.z-min-h-0 { min-height: 0; }
+
+/* ── Texto ─────────────────────────────────────────────────── */
+.z-text-xs   { font-size: var(--z-text-xs); }
+.z-text-sm   { font-size: var(--z-text-sm); }
+.z-text-base { font-size: var(--z-text-base); }
+.z-text-lg   { font-size: var(--z-text-lg); }
+.z-text-xl   { font-size: var(--z-text-xl); }
+.z-text-2xl  { font-size: var(--z-text-2xl); }
+
+.z-font-normal   { font-weight: var(--z-font-normal); }
+.z-font-medium   { font-weight: var(--z-font-medium); }
+.z-font-semibold { font-weight: var(--z-font-semibold); }
+.z-font-bold     { font-weight: var(--z-font-bold); }
+
+.z-text-primary   { color: var(--z-text-primary); }
+.z-text-secondary { color: var(--z-text-secondary); }
+.z-text-muted     { color: var(--z-text-muted); }
+.z-text-accent    { color: var(--z-accent-light); }
+.z-text-success   { color: var(--z-success); }
+.z-text-warning   { color: var(--z-warning); }
+.z-text-danger    { color: var(--z-danger); }
+
+.z-text-center { text-align: center; }
+.z-text-right  { text-align: right; }
+.z-text-left   { text-align: left; }
+
+.z-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.z-uppercase        { text-transform: uppercase; }
+.z-capitalize       { text-transform: capitalize; }
+.z-tracking-wide    { letter-spacing: 0.05em; }
+.z-tracking-widest  { letter-spacing: 0.1em; }
+
+/* ── Padding / Margin ───────────────────────────────────────── */
+.z-p-0  { padding: 0; }
+.z-p-2  { padding: var(--z-space-2); }
+.z-p-3  { padding: var(--z-space-3); }
+.z-p-4  { padding: var(--z-space-4); }
+.z-p-6  { padding: var(--z-space-6); }
+.z-p-8  { padding: var(--z-space-8); }
+.z-px-3 { padding-inline: var(--z-space-3); }
+.z-px-4 { padding-inline: var(--z-space-4); }
+.z-px-6 { padding-inline: var(--z-space-6); }
+.z-py-2 { padding-block: var(--z-space-2); }
+.z-py-3 { padding-block: var(--z-space-3); }
+.z-py-4 { padding-block: var(--z-space-4); }
+
+.z-m-0     { margin: 0; }
+.z-mt-auto { margin-top: auto; }
+.z-mb-auto { margin-bottom: auto; }
+.z-ml-auto { margin-left: auto; }
+.z-mr-auto { margin-right: auto; }
+.z-mx-auto { margin-inline: auto; }
+
+/* ── Misc ───────────────────────────────────────────────────── */
+.z-cursor-pointer      { cursor: pointer; }
+.z-cursor-default      { cursor: default; }
+.z-cursor-not-allowed  { cursor: not-allowed; }
+.z-select-none         { user-select: none; }
+.z-opacity-0           { opacity: 0; }
+.z-opacity-50          { opacity: 0.5; }
+.z-opacity-100         { opacity: 1; }
+.z-pointer-events-none { pointer-events: none; }
+
+/* ── Animações ─────────────────────────────────────────────── */
+@keyframes z-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes z-slide-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes z-slide-down {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes z-scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes z-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+@keyframes z-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes z-shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position: 200% 0; }
+}
+
+.z-animate-fade-in  { animation: z-fade-in  var(--z-duration-base) var(--z-ease-out); }
+.z-animate-slide-up { animation: z-slide-up var(--z-duration-base) var(--z-ease-out); }
+.z-animate-scale-in { animation: z-scale-in var(--z-duration-base) var(--z-ease-out); }
+.z-animate-pulse    { animation: z-pulse 2s ease-in-out infinite; }
+.z-animate-spin     { animation: z-spin 1s linear infinite; }
+
+/* ── Skeleton Loader ────────────────────────────────────────── */
+.z-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--z-bg-elevated) 25%,
+    var(--z-bg-surface)  50%,
+    var(--z-bg-elevated) 75%
+  );
+  background-size: 200% 100%;
+  animation: z-shimmer 1.5s infinite;
+  border-radius: var(--z-radius-md);
+}
+
+/* ── Divider ────────────────────────────────────────────────── */
+.z-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--z-border);
+}
