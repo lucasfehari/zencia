@@ -5,6 +5,11 @@ from app.core.config import settings
 from app.auth.router import router as auth_router
 from app.agencies.router import router as agencies_router
 from app.financial.router import router as financial_router
+from app.clients.router import router as clients_router
+from app.projects.router import router as projects_router
+from app.workflows.router import router as workflows_router
+from app.tasks.router import router as tasks_router
+from app.approvals.router import router as approvals_router
 
 
 @asynccontextmanager
@@ -37,6 +42,11 @@ app.add_middleware(
 app.include_router(auth_router, prefix="/api/v1")
 app.include_router(agencies_router, prefix="/api/v1")
 app.include_router(financial_router, prefix="/api/v1")
+app.include_router(clients_router, prefix="/api/v1")
+app.include_router(projects_router, prefix="/api/v1")
+app.include_router(workflows_router, prefix="/api/v1")
+app.include_router(tasks_router, prefix="/api/v1")
+app.include_router(approvals_router, prefix="/api/v1")
 
 
 @app.get("/health")

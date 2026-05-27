@@ -1,22 +1,44 @@
 FROM node:20-alpine AS base
-RUN npm install -g pnpm
+RUN corepack enable && corepack prepare pnpm@9.15.0 --activate
 
 WORKDIR /app
 
+# Passamos a var APP_NAME via build-args no compose (ex: web ou client-portal)
+ARG APP_NAME
+ENV APP_NAME=${APP_NAME}
+
 FROM base AS deps
-COPY package.json pnpm-lock.yaml* ./
+# Copia toda a definição de workspaces
+COPY package.json pnpm-workspace.yaml pnpm-lock.yaml turbo.json ./
+# Copia apenas os arquivos de dependência dos packages e apps
+COPY apps/${APP_NAME}/package.json ./apps/${APP_NAME}/
+COPY packages/ui/package.json ./packages/ui/
+COPY packages/shared-types/package.json ./packages/shared-types/
+COPY packages/api-client/package.json ./packages/api-client/
+
 RUN pnpm install --frozen-lockfile
 
 FROM base AS builder
+# Copia dependências instaladas
 COPY --from=deps /app/node_modules ./node_modules
+COPY --from=deps /app/apps/${APP_NAME}/node_modules ./apps/${APP_NAME}/node_modules
+COPY --from=deps /app/packages/ui/node_modules ./packages/ui/node_modules
+COPY --from=deps /app/packages/shared-types/node_modules ./packages/shared-types/node_modules
+COPY --from=deps /app/packages/api-client/node_modules ./packages/api-client/node_modules
+
+# Copia todo o código fonte
 COPY . .
-RUN pnpm build
+
+# Build do app específico
+RUN pnpm --filter @zencia/${APP_NAME} build
 
 FROM node:20-alpine AS runner
 WORKDIR /app
+ARG APP_NAME
 ENV NODE_ENV=production
 
-COPY --from=builder /app/.output ./.output
+# Copia o bundle final construído
+COPY --from=builder /app/apps/${APP_NAME}/.output ./.output
 
 EXPOSE 3000
 

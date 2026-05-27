@@ -7,12 +7,12 @@ RUN apt-get update && apt-get install -y \
 
 WORKDIR /app
 
-# Instalar dependências Python
-COPY requirements.txt .
+# O contexto é a raiz do projeto, então precisamos copiar backend/requirements.txt
+COPY backend/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copiar código
-COPY . .
+# Copiar o restante do código do backend
+COPY backend/ .
 
 # Criar diretório de storage
 RUN mkdir -p storage/uploads
@@ -23,5 +23,5 @@ EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=10s --start-period=20s --retries=3 \
     CMD curl -f http://localhost:8000/health || exit 1
 
-# Rodar com hot-reload em dev (uvicorn com --reload)
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+# Comando padrão
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]

@@ -38,20 +38,15 @@ services:
   # ─── Backend FastAPI ───────────────────────────────────────────────────────
   backend:
     build:
-      context: ../../backend
-      dockerfile: ../deploy/docker/Dockerfile.backend
+      context: ../../
+      dockerfile: deploy/docker/Dockerfile.backend
     container_name: zencia_backend
     restart: unless-stopped
     env_file:
       - ../../.env
-    environment:
-      DATABASE_URL: postgresql+asyncpg://zencia:zencia@postgres:5432/zencia_db
-      DATABASE_URL_SYNC: postgresql://zencia:zencia@postgres:5432/zencia_db
-      REDIS_URL: redis://redis:6379/0
     ports:
       - "8000:8000"
     volumes:
-      - ../../backend:/app
       - backend_storage:/app/storage
     depends_on:
       postgres:
@@ -68,12 +63,14 @@ services:
   # ─── Frontend Web (Agência) ────────────────────────────────────────────────
   web:
     build:
-      context: ../../apps/web
-      dockerfile: ../../deploy/docker/Dockerfile.frontend
+      context: ../../
+      dockerfile: deploy/docker/Dockerfile.frontend
+      args:
+        APP_NAME: web
     container_name: zencia_web
     restart: unless-stopped
-    environment:
-      NUXT_PUBLIC_API_BASE: http://backend:8000/api/v1
+    env_file:
+      - ../../.env
     ports:
       - "3000:3000"
     depends_on:
@@ -82,12 +79,14 @@ services:
   # ─── Portal do Cliente ─────────────────────────────────────────────────────
   client-portal:
     build:
-      context: ../../apps/client-portal
-      dockerfile: ../../deploy/docker/Dockerfile.frontend
+      context: ../../
+      dockerfile: deploy/docker/Dockerfile.frontend
+      args:
+        APP_NAME: client-portal
     container_name: zencia_client_portal
     restart: unless-stopped
-    environment:
-      NUXT_PUBLIC_API_BASE: http://backend:8000/api/v1
+    env_file:
+      - ../../.env
     ports:
       - "3001:3000"
     depends_on:
